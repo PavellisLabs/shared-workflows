@@ -51,4 +51,5 @@ jobs:
     - name: Pack
       run: dotnet pack --no-build --configuration Release --version-suffix ${{env.VersionSuffix}}
     - name: Push Github packages
-      run: dotnet nuget push **/*.nupkg --source "github" --skip-duplicate
+      # By URL, not a source name: a repo whose nuget.config lists only nuget.org (a stable-release gate) can still push alphas here.
+      run: dotnet nuget push "**/*.nupkg" --source "https://nuget.pkg.github.com/${{ github.repository_owner }}/index.json" --api-key "${{ env.GITHUB_PACKAGE_TOKEN }}" --skip-duplicate
